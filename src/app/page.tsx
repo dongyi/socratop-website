@@ -1,6 +1,7 @@
 'use client';
 
 import Image from "next/image";
+import { Footprints, Gauge, HeartPulse } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Header from "@/components/Header";
 
@@ -8,10 +9,10 @@ export default function Home() {
   const { t, language } = useLanguage();
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    '@type': 'SoftwareApplication',
     name: 'Cadence180',
-    description: 'The perfect running companion that syncs your steps with your rhythm. Built-in metronome, GPS tracking, and seamless music integration.',
-    url: 'https://socratop.com',
+    description: 'An iPhone running app with spoken pace, heart rate, and cadence updates. AirPods Pro 3 can provide workout heart rate without a running watch.',
+    url: 'https://runner.socratop.com',
     applicationCategory: 'HealthApplication',
     operatingSystem: 'iOS',
     offers: {
@@ -21,16 +22,18 @@ export default function Home() {
     },
     downloadUrl: 'https://apps.apple.com/app/cadence180/id6746228613',
     screenshot: [
-      'https://socratop.com/images/1.png',
-      'https://socratop.com/images/2.png',
-      'https://socratop.com/images/3.png'
+      'https://runner.socratop.com/images/1.png',
+      'https://runner.socratop.com/images/2.png',
+      'https://runner.socratop.com/images/3.png'
     ],
     featureList: [
       'Smart Metronome with adjustable BPM (160-200)',
       'Precise GPS tracking with intelligent filtering',
       'Apple Music and podcast integration',
       'Background audio support',
-      'Real-time pace and distance tracking'
+      'Pace and distance tracking',
+      'AirPods Pro 3 workout heart rate on iOS 26 or later',
+      'Spoken pace, heart rate, and cadence updates'
     ],
     author: {
       '@type': 'Organization',
@@ -68,39 +71,30 @@ export default function Home() {
           />
 
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
-            <div className="grid lg:grid-cols-2 gap-8 items-center min-h-[calc(100vh-4rem)] py-20">
+            <div className="grid lg:grid-cols-2 gap-12 items-center lg:min-h-[calc(100svh-4rem)] py-12 md:py-16">
 
               {/* ── Left: Text ── */}
               <div className="flex flex-col justify-center">
-                {/* Badge */}
-                <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/25 rounded-full px-4 py-1.5 mb-8 w-fit">
-                  <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
-                  <span className="text-orange-400 text-xs font-semibold tracking-[0.15em] uppercase">
-                    Professional Sports Platform
-                  </span>
-                </div>
-
-                {/* Headline */}
-                <h1 className="text-[5.5rem] md:text-[7rem] font-black leading-[0.9] tracking-tighter mb-6 select-none">
-                  <span className="text-white">SOCRA</span>
-                  <span
-                    className="text-transparent"
-                    style={{
-                      WebkitTextStroke: '2px rgba(249,115,22,0.7)',
-                    }}
-                  >
-                    TOP
-                  </span>
+                <h1 className="text-[2rem] sm:text-balance sm:text-5xl 2xl:text-6xl font-black leading-[1.08] tracking-[-0.035em] mb-5">
+                  <span className="block">{t('cadence_hero_title')}</span>
+                  <span className="block text-orange-400">{t('cadence_hero_title_emphasis')}</span>
                 </h1>
+                <p className="text-gray-300 text-base sm:text-lg mb-6 max-w-xl leading-relaxed">
+                  {t('cadence_hero_description')}
+                </p>
 
-                {/* Sub-headline */}
-                <p className="text-2xl md:text-3xl font-light text-gray-300 mb-4 leading-snug">
-                  Run Smarter.{' '}
-                  <span className="text-orange-400 font-semibold">Perform Better.</span>
-                </p>
-                <p className="text-gray-500 text-base md:text-lg mb-10 max-w-md leading-relaxed">
-                  {t('platform_subtitle')}
-                </p>
+                <ul className="flex flex-wrap gap-x-6 gap-y-3 mb-8 text-sm font-semibold text-white">
+                  {[
+                    { label: t('pace'), Icon: Gauge },
+                    { label: t('heart_rate'), Icon: HeartPulse },
+                    { label: t('cadence_metric'), Icon: Footprints },
+                  ].map(({ label, Icon }) => (
+                    <li key={label} className="flex items-center gap-2">
+                      <Icon aria-hidden="true" className="size-5 text-orange-400" />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
 
                 {/* CTAs */}
                 <div className="flex flex-wrap gap-4">
@@ -110,39 +104,25 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className="group flex items-center gap-3 bg-orange-500 hover:bg-orange-400 active:scale-95 text-black font-bold px-7 py-3.5 rounded-full transition-all duration-200 shadow-lg shadow-orange-500/25"
                   >
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.29-2.17 3.85.03 3.05 2.67 4.06 2.7 4.07-.03.07-.42 1.44-1.38 2.66M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
                     </svg>
-                    <span>{t('download_cadence')}</span>
+                    <span>{t('cadence_app_store_cta')}</span>
                   </a>
                   <a
-                    href="#cadence-features"
-                    className="flex items-center gap-3 border border-white/15 hover:border-white/30 text-white px-7 py-3.5 rounded-full transition-all duration-200 backdrop-blur-sm hover:bg-white/5"
+                    href="#airpods-setup"
+                    className="flex items-center gap-3 border border-white/15 hover:border-white/30 text-white px-7 py-3.5 rounded-full transition-colors duration-200 hover:bg-white/5"
                   >
-                    {t('learn_more_features')}
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    {t('cadence_setup_link')}
+                    <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </a>
                 </div>
 
-                {/* Stats strip */}
-                <div className="flex items-center gap-8 mt-12 pt-8 border-t border-white/8">
-                  <div>
-                    <div className="text-2xl font-black text-white tabular-nums">160–200</div>
-                    <div className="text-gray-500 text-xs uppercase tracking-widest mt-0.5">BPM Range</div>
-                  </div>
-                  <div className="w-px h-8 bg-white/10" />
-                  <div>
-                    <div className="text-2xl font-black text-white">GPS</div>
-                    <div className="text-gray-500 text-xs uppercase tracking-widest mt-0.5">Real-time</div>
-                  </div>
-                  <div className="w-px h-8 bg-white/10" />
-                  <div>
-                    <div className="text-2xl font-black text-orange-400">FIT</div>
-                    <div className="text-gray-500 text-xs uppercase tracking-widest mt-0.5">Analysis</div>
-                  </div>
-                </div>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-gray-400">
+                  {t('cadence_requirements')}
+                </p>
               </div>
 
               {/* ── Right: Floating Phone Mockups ── */}
@@ -200,16 +180,6 @@ export default function Home() {
                     />
                   </div>
                 </div>
-
-                {/* App Store badge chip */}
-                <div
-                  className="absolute z-30 bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/8 backdrop-blur border border-white/12 rounded-full px-4 py-2"
-                >
-                  <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.29-2.17 3.85.03 3.05 2.67 4.06 2.7 4.07-.03.07-.42 1.44-1.38 2.66M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                  </svg>
-                  <span className="text-white text-xs font-medium">Available on App Store</span>
-                </div>
               </div>
 
               {/* Mobile: single phone */}
@@ -226,23 +196,21 @@ export default function Home() {
         <div className="h-px bg-gradient-to-r from-transparent via-orange-500/30 to-transparent mx-8" />
 
         {/* ── FEATURES: Cadence App ── */}
-        <section id="cadence-features" className="py-24 px-6 lg:px-8">
+        <section id="cadence-features" className="py-16 lg:py-24 px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
-
-            {/* Section label */}
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-px flex-1 bg-white/8" />
-              <span className="text-orange-400 text-xs font-bold tracking-[0.2em] uppercase">Cadence App</span>
-              <div className="h-px flex-1 bg-white/8" />
-            </div>
 
             <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
               <div>
-                <h2 className="text-5xl md:text-6xl font-black leading-tight tracking-tight mb-6">
-                  {t('cadence_running_app')}
+                <h2 id="airpods-setup" className="scroll-mt-28 text-4xl md:text-5xl font-black leading-tight tracking-tight mb-5">
+                  {t('cadence_setup_title')}
                 </h2>
-                <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-lg">
-                  {t('cadence_running_desc')}
+                <ol className="mb-8 max-w-lg list-decimal space-y-3 pl-6 text-base leading-relaxed text-gray-300 marker:font-semibold marker:text-orange-400">
+                  <li>{t('cadence_setup_pair')}</li>
+                  <li>{t('cadence_setup_permissions')}</li>
+                  <li>{t('cadence_setup_start')}</li>
+                </ol>
+                <p className="mb-6 max-w-lg text-sm leading-relaxed text-gray-400">
+                  {t('cadence_metric_sources')}
                 </p>
                 <a
                   href="https://apps.apple.com/app/cadence180/id6746228613"
@@ -250,10 +218,10 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 bg-orange-500 hover:bg-orange-400 active:scale-95 text-black font-bold px-7 py-3.5 rounded-full transition-all duration-200 shadow-lg shadow-orange-500/20"
                 >
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <svg aria-hidden="true" className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.29-2.17 3.85.03 3.05 2.67 4.06 2.7 4.07-.03.07-.42 1.44-1.38 2.66M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
                   </svg>
-                  {t('download_cadence')}
+                  {t('cadence_app_store_cta')}
                 </a>
               </div>
 

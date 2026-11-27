@@ -14,11 +14,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Cadence180 | Run with AirPods Pro 3, No Watch Needed";
+const description =
+  "Hear your pace, heart rate, and cadence while you run with Cadence180, iPhone, and AirPods Pro 3. No running watch needed.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://socratop.com'),
-  title: "Socratop - 专业运动数据平台 | Cadence跑步应用 & 数据分析",
-  description: "连接、分析、提升运动表现。集成Cadence跑步应用、Strava数据同步、装备管理和专业数据分析，打造完整的个人运动生态系统。",
-  keywords: "运动数据分析, Strava集成, 跑步应用, Cadence, 运动装备管理, GPS追踪, 节拍器, 运动数据可视化, 健身应用, 个人运动档案",
+  metadataBase: new URL('https://runner.socratop.com'),
+  title,
+  description,
+  keywords: ["AirPods Pro 3 running app", "running without a watch", "running cadence", "outdoor running", "FIT file analysis", "Strava"],
   authors: [{ name: "Socratop Team" }],
   creator: "Socratop Team",
   publisher: "Socratop",
@@ -37,34 +41,18 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'zh_CN',
-    url: 'https://socratop.com',
-    title: 'Socratop - 专业运动数据平台',
-    description: '连接、分析、提升运动表现。集成Cadence跑步应用、Strava数据同步、装备管理和专业数据分析。',
+    locale: 'en_US',
+    url: '/',
+    title,
+    description,
     siteName: 'Socratop',
-    images: [
-      {
-        url: '/images/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Socratop - 专业运动数据平台',
-      },
-    ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Socratop - 专业运动数据平台',
-    description: '连接、分析、提升运动表现。集成Cadence跑步应用、Strava数据同步、装备管理和专业数据分析。',
-    images: ['/images/twitter-image.png'],
-    creator: '@socratop',
+    card: 'summary',
+    title,
+    description,
   },
-  verification: {
-    google: 'your-google-verification-code',
-    yandex: 'your-yandex-verification-code',
-  },
-  alternates: {
-    canonical: 'https://socratop.com',
-  },
+  alternates: { canonical: '/' },
 };
 
 export default function RootLayout({
