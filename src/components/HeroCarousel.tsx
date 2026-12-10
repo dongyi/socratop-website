@@ -21,7 +21,6 @@ const slides = {
 export default function HeroCarousel({ language }: { language: Language }) {
   const [current, setCurrent] = useState(0);
   const [activePosition, setActivePosition] = useState(1);
-  const [settled, setSettled] = useState(true);
   const track = useRef<HTMLDivElement>(null);
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const content = slides[language];
@@ -48,8 +47,6 @@ export default function HeroCarousel({ language }: { language: Language }) {
     const position = cards.reduce((closest, card, index) =>
       Math.abs(card.offsetLeft + card.offsetWidth / 2 - center) <
       Math.abs(cards[closest].offsetLeft + cards[closest].offsetWidth / 2 - center) ? index : closest, 0);
-    const distance = Math.abs(cards[position].offsetLeft + cards[position].offsetWidth / 2 - center);
-    setSettled(distance < 48);
     setActivePosition(position);
     setCurrent((position + 2) % 3);
     if (settleTimer.current) clearTimeout(settleTimer.current);
@@ -59,7 +56,6 @@ export default function HeroCarousel({ language }: { language: Language }) {
         scrollToPosition(destination, 'instant' as ScrollBehavior);
         setActivePosition(destination);
       }
-      setSettled(true);
     }, 180);
   };
 
@@ -68,27 +64,37 @@ export default function HeroCarousel({ language }: { language: Language }) {
       if (event.key === 'ArrowRight') { event.preventDefault(); scrollToPosition(activePosition + 1); }
       if (event.key === 'ArrowLeft') { event.preventDefault(); scrollToPosition(activePosition - 1); }
     }}>
-      <div className="hero-carousel-track" ref={track} onScroll={handleScroll}>
-        {loopedSlides.map((slide, position) => {
-          const index = (position + 2) % 3;
-          const active = activePosition === position;
-          return (
-            <article className={`hero-slide hero-slide-${index + 1}${active ? ' is-active' : ''}${active && settled ? ' is-settled' : ''}`} key={position} aria-hidden={!active}>
-              <div className="hero-slide-image" />
-              <div className="hero-slide-shade" />
-              <div className="hero-slide-content">
-                <p className="hero-eyebrow">CADENCE180 <span> / </span> {slide.eyebrow}</p>
-                <h1>{slide.title}</h1>
-                <p className="hero-description">{slide.description}</p>
-                <div className="hero-actions">
-                  <a href="https://apps.apple.com/app/cadence180/id6746228613" target="_blank" rel="noopener noreferrer" tabIndex={active ? 0 : -1}>{language === 'zh' ? '在 App Store 下载' : 'Download on the App Store'}</a>
-                  <a href="#cadence-features" tabIndex={active ? 0 : -1}>{language === 'zh' ? '探索更多' : 'Explore features'}</a>
-                </div>
-                <p className="hero-detail">{slide.detail}</p>
+      <div className="hero-stage">
+        <div className="hero-carousel-track" ref={track} onScroll={handleScroll}>
+          {loopedSlides.map((_, position) => {
+            const index = (position + 2) % 3;
+            return (
+              <div className={`hero-slide hero-slide-${index + 1}${activePosition === position ? ' is-active' : ''}`} key={position} aria-hidden="true">
+                <div className="hero-slide-image" />
+                <div className="hero-slide-shade" />
               </div>
-            </article>
-          );
-        })}
+            );
+          })}
+        </div>
+        <div className="hero-copy-layer" aria-live="polite" aria-atomic="true">
+          {content.map((slide, index) => {
+            const active = current === index;
+            return (
+              <div className={`hero-copy${active ? ' is-visible' : ''}`} key={index} aria-hidden={!active}>
+                <div className="hero-slide-content">
+                  <p className="hero-eyebrow">CADENCE180 <span> / </span> {slide.eyebrow}</p>
+                  <h1>{slide.title}</h1>
+                  <p className="hero-description">{slide.description}</p>
+                  <div className="hero-actions">
+                    <a href="https://apps.apple.com/app/cadence180/id6746228613" target="_blank" rel="noopener noreferrer" tabIndex={active ? 0 : -1}>{language === 'zh' ? '在 App Store 下载' : 'Download on the App Store'}</a>
+                    <a href="#cadence-features" tabIndex={active ? 0 : -1}>{language === 'zh' ? '探索更多' : 'Explore features'}</a>
+                  </div>
+                  <p className="hero-detail">{slide.detail}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
       <div className="hero-controls">
         <div className="hero-pagination" aria-label={language === 'zh' ? '选择画面' : 'Choose slide'}>
