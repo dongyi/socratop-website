@@ -134,7 +134,7 @@ export default function Home() {
                 ].map((f) => (
                   <div
                     key={f.num}
-                    className="group relative bg-white/3 hover:bg-white/6 border border-white/8 hover:border-orange-500/25 rounded-2xl p-5 transition-all duration-300"
+                    className="group relative bg-white/3 hover:bg-white/6 rounded-2xl p-5 transition-all duration-300"
                   >
                     <div className="text-orange-500 mb-4">{f.icon}</div>
                     <div className="text-[10px] text-orange-400/60 font-bold tracking-widest mb-1">{f.num}</div>
@@ -157,8 +157,8 @@ export default function Home() {
 
           <div className="relative max-w-7xl mx-auto">
             <div className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 bg-lime-500/10 border border-lime-500/20 rounded-full px-4 py-1.5 mb-6">
-                <span className="text-lime-400 text-xs font-bold tracking-[0.15em] uppercase">See it in action</span>
+              <div className="inline-flex items-center gap-2 bg-orange-500/10 rounded-full px-4 py-1.5 mb-6">
+                <span className="text-orange-400 text-xs font-bold tracking-[0.15em] uppercase">See it in action</span>
               </div>
               <h2 className="text-5xl md:text-6xl font-black tracking-tight">
                 {t('see_in_action')}
@@ -199,7 +199,7 @@ export default function Home() {
         </section>
 
         {/* ── DIVIDER ── */}
-        <div className="h-px bg-gradient-to-r from-transparent via-lime-500/25 to-transparent mx-8" />
+        <div className="h-px bg-gradient-to-r from-transparent via-orange-500/25 to-transparent mx-8" />
 
         {/* ── DATA PLATFORM ── */}
         <section id="platform-features" className="py-24 px-6 lg:px-8">
@@ -207,7 +207,7 @@ export default function Home() {
 
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px flex-1 bg-white/8" />
-              <span className="text-lime-400 text-xs font-bold tracking-[0.2em] uppercase">Data Platform</span>
+              <span className="text-orange-400 text-xs font-bold tracking-[0.2em] uppercase">Data Platform</span>
               <div className="h-px flex-1 bg-white/8" />
             </div>
 
@@ -266,14 +266,14 @@ export default function Home() {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="group flex items-start gap-4 bg-white/3 hover:bg-white/5 border border-white/8 hover:border-lime-500/20 rounded-2xl px-5 py-4 transition-all duration-300"
+                    className="group flex items-start gap-4 bg-white/3 hover:bg-white/5 rounded-2xl px-5 py-4 transition-all duration-300"
                   >
-                    <div className="text-lime-400 mt-0.5 shrink-0">{item.icon}</div>
+                    <div className="text-orange-400 mt-0.5 shrink-0">{item.icon}</div>
                     <div>
                       <div className="text-white font-semibold text-sm mb-1">{item.title}</div>
                       <div className="text-gray-500 text-xs leading-relaxed">{item.desc}</div>
                     </div>
-                    <svg className="w-4 h-4 text-white/20 group-hover:text-lime-400/50 ml-auto mt-0.5 shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-white/20 group-hover:text-orange-400/50 ml-auto mt-0.5 shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </div>
@@ -290,7 +290,7 @@ export default function Home() {
           <div className="absolute bottom-0 left-1/4 w-[500px] h-[300px] bg-orange-600/6 rounded-full blur-[80px] pointer-events-none" />
 
           <div className="relative max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-8">
+            <div className="inline-flex items-center gap-2 bg-white/5 rounded-full px-4 py-1.5 mb-8">
               <span className="text-gray-400 text-xs font-bold tracking-[0.15em] uppercase">Contact</span>
             </div>
 
@@ -303,7 +303,7 @@ export default function Home() {
 
             <a
               href="mailto:juvenpp@gmail.com?subject=Cadence App Inquiry"
-              className="group inline-flex items-center gap-4 bg-white/5 hover:bg-white/8 border border-white/12 hover:border-orange-500/30 rounded-2xl px-8 py-5 transition-all duration-300"
+              className="group inline-flex items-center gap-4 bg-white/5 hover:bg-white/8 rounded-2xl px-8 py-5 transition-all duration-300"
             >
               <div className="w-10 h-10 bg-orange-500/15 rounded-full flex items-center justify-center group-hover:bg-orange-500/25 transition-colors">
                 <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
