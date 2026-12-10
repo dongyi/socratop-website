@@ -43,12 +43,13 @@ export default function HeroCarousel({ language }: { language: Language }) {
   const handleScroll = () => {
     const container = track.current;
     if (!container) return;
-    setSettled(false);
     const center = container.scrollLeft + container.clientWidth / 2;
     const cards = Array.from(container.children) as HTMLElement[];
     const position = cards.reduce((closest, card, index) =>
       Math.abs(card.offsetLeft + card.offsetWidth / 2 - center) <
       Math.abs(cards[closest].offsetLeft + cards[closest].offsetWidth / 2 - center) ? index : closest, 0);
+    const distance = Math.abs(cards[position].offsetLeft + cards[position].offsetWidth / 2 - center);
+    setSettled(distance < 48);
     setActivePosition(position);
     setCurrent((position + 2) % 3);
     if (settleTimer.current) clearTimeout(settleTimer.current);
