@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 
 type Language = 'en' | 'zh';
 
@@ -18,70 +18,135 @@ const slides = {
   ],
 };
 
+const DWELL_MS = 6000;
+const SLIDE_MS = 1000;
+
 export default function HeroCarousel({ language }: { language: Language }) {
   const [current, setCurrent] = useState(0);
-  const [activePosition, setActivePosition] = useState(1);
+  const [playing, setPlaying] = useState(true);
+  const [moving, setMoving] = useState(true);
+  const [visible, setVisible] = useState(true);
+  const [progressKey, setProgressKey] = useState(0);
   const track = useRef<HTMLDivElement>(null);
+  const activePosition = useRef(1);
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const animation = useRef<number | null>(null);
+  const remaining = useRef(DWELL_MS);
   const content = slides[language];
   const loopedSlides = [content[2], ...content, content[0]];
 
-  const scrollToPosition = (position: number, behavior: ScrollBehavior = 'smooth') => {
+  const centerOf = (container: HTMLDivElement, position: number) => {
+    const card = container.children[position] as HTMLElement | undefined;
+    return card ? card.offsetLeft - (container.clientWidth - card.offsetWidth) / 2 : null;
+  };
+
+  const stopAnimation = () => {
+    if (animation.current !== null) cancelAnimationFrame(animation.current);
+    animation.current = null;
+    if (track.current) track.current.style.scrollSnapType = '';
+  };
+
+  const goTo = (position: number, instant = false) => {
     const container = track.current;
-    const card = container?.children[position] as HTMLElement | undefined;
-    if (!container || !card) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : behavior;
-    container.scrollTo({ left: card.offsetLeft - (container.clientWidth - card.offsetWidth) / 2, behavior: motion as ScrollBehavior });
+    if (!container) return;
+    const target = centerOf(container, position);
+    if (target === null) return;
+    stopAnimation();
+    if (instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      container.scrollLeft = target;
+      return;
+    }
+    setMoving(true);
+    container.style.scrollSnapType = 'none';
+    const start = container.scrollLeft;
+    let startTime: number | null = null;
+    const frame = (time: number) => {
+      if (startTime === null) startTime = time;
+      const progress = Math.min((time - startTime) / SLIDE_MS, 1);
+      const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+      container.scrollLeft = start + (target - start) * eased;
+      if (progress < 1) animation.current = requestAnimationFrame(frame);
+      else { animation.current = null; container.style.scrollSnapType = ''; }
+    };
+    animation.current = requestAnimationFrame(frame);
   };
 
   useEffect(() => {
-    scrollToPosition(1, 'instant' as ScrollBehavior);
-    return () => { if (settleTimer.current) clearTimeout(settleTimer.current); };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false);
+    const onVisibility = () => setVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+    goTo(1, true);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (settleTimer.current) clearTimeout(settleTimer.current);
+      stopAnimation();
+    };
   }, []);
+
+  useEffect(() => {
+    if (moving || !playing || !visible) return;
+    const started = performance.now();
+    const timer = window.setTimeout(() => {
+      remaining.current = DWELL_MS;
+      goTo(activePosition.current + 1);
+    }, remaining.current);
+    return () => {
+      clearTimeout(timer);
+      remaining.current = Math.max(0, remaining.current - (performance.now() - started));
+    };
+  }, [moving, playing, visible, progressKey]);
 
   const handleScroll = () => {
     const container = track.current;
     if (!container) return;
+    setMoving(true);
     const center = container.scrollLeft + container.clientWidth / 2;
     const cards = Array.from(container.children) as HTMLElement[];
-    const position = cards.reduce((closest, card, index) =>
-      Math.abs(card.offsetLeft + card.offsetWidth / 2 - center) <
-      Math.abs(cards[closest].offsetLeft + cards[closest].offsetWidth / 2 - center) ? index : closest, 0);
-    setActivePosition(position);
-    setCurrent((position + 2) % 3);
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
+    let closest = 0;
+    cards.forEach((card, index) => {
+      const offset = (card.offsetLeft + card.offsetWidth / 2 - center) / step;
+      const caption = card.querySelector<HTMLElement>('.hero-slide-content');
+      if (caption) {
+        caption.style.transform = `translateX(${Math.max(-160, Math.min(160, offset * 160))}px)`;
+        caption.style.opacity = String(Math.max(0, 1 - Math.abs(offset) * 2));
+      }
+      if (Math.abs(offset) < Math.abs((cards[closest].offsetLeft + cards[closest].offsetWidth / 2 - center) / step)) closest = index;
+    });
+    activePosition.current = closest;
+    setCurrent((closest + 2) % 3);
     if (settleTimer.current) clearTimeout(settleTimer.current);
     settleTimer.current = setTimeout(() => {
-      if (position === 0 || position === 4) {
-        const destination = position === 0 ? 3 : 1;
-        scrollToPosition(destination, 'instant' as ScrollBehavior);
-        setActivePosition(destination);
+      if (animation.current !== null) return;
+      if (closest === 0 || closest === 4) {
+        const destination = closest === 0 ? 3 : 1;
+        activePosition.current = destination;
+        goTo(destination, true);
       }
+      remaining.current = DWELL_MS;
+      setProgressKey((key) => key + 1);
+      setMoving(false);
     }, 180);
   };
 
+  const interrupt = () => { if (animation.current !== null) stopAnimation(); };
+  const isProgressRunning = playing && visible && !moving;
+
   return (
     <section className="hero-carousel" aria-roledescription="carousel" aria-label={language === 'zh' ? 'Cadence180 产品特色' : 'Cadence180 highlights'} onKeyDown={(event) => {
-      if (event.key === 'ArrowRight') { event.preventDefault(); scrollToPosition(activePosition + 1); }
-      if (event.key === 'ArrowLeft') { event.preventDefault(); scrollToPosition(activePosition - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); goTo(activePosition.current + 1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(activePosition.current - 1); }
     }}>
       <div className="hero-stage">
-        <div className="hero-carousel-track" ref={track} onScroll={handleScroll}>
-          {loopedSlides.map((_, position) => {
+        <div className="hero-carousel-track" ref={track} onScroll={handleScroll} onTouchStart={interrupt} onPointerDown={interrupt} onWheel={(event) => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) interrupt(); }}>
+          {loopedSlides.map((slide, position) => {
             const index = (position + 2) % 3;
+            const active = current === index && (position === activePosition.current);
             return (
-              <div className={`hero-slide hero-slide-${index + 1}${activePosition === position ? ' is-active' : ''}`} key={position} aria-hidden="true">
+              <article className={`hero-slide hero-slide-${index + 1}${active ? ' is-active' : ''}`} key={position} aria-hidden={!active}>
                 <div className="hero-slide-image" />
                 <div className="hero-slide-shade" />
-              </div>
-            );
-          })}
-        </div>
-        <div className="hero-copy-layer" aria-live="polite" aria-atomic="true">
-          {content.map((slide, index) => {
-            const active = current === index;
-            return (
-              <div className={`hero-copy${active ? ' is-visible' : ''}`} key={index} aria-hidden={!active}>
-                <div className="hero-slide-content">
+                <div className="hero-slide-content" style={position === 1 ? undefined : { opacity: 0 }}>
                   <p className="hero-eyebrow">CADENCE180 <span> / </span> {slide.eyebrow}</p>
                   <h1>{slide.title}</h1>
                   <p className="hero-description">{slide.description}</p>
@@ -91,19 +156,22 @@ export default function HeroCarousel({ language }: { language: Language }) {
                   </div>
                   <p className="hero-detail">{slide.detail}</p>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
       </div>
       <div className="hero-controls">
         <div className="hero-pagination" aria-label={language === 'zh' ? '选择画面' : 'Choose slide'}>
-          {content.map((slide, index) => <button key={slide.eyebrow} className={index === current ? 'active' : ''} onClick={() => scrollToPosition(index + 1)} aria-label={`${language === 'zh' ? '第' : 'Slide '}${index + 1}${language === 'zh' ? '张' : ''}: ${slide.eyebrow}`} aria-current={index === current ? 'true' : undefined} />)}
+          {content.map((slide, index) => (
+            <button key={index} className={`hero-dot${index === current ? ' active' : ''}`} onClick={() => goTo(index + 1)} aria-label={`${language === 'zh' ? '第' : 'Slide '}${index + 1}${language === 'zh' ? '张' : ''}: ${slide.eyebrow}`} aria-current={index === current ? 'true' : undefined}>
+              <span className="hero-dot-track">{index === current && <span key={progressKey} className="hero-dot-progress" style={{ animationPlayState: isProgressRunning ? 'running' : 'paused' }} />}</span>
+            </button>
+          ))}
         </div>
-        <div className="hero-arrows">
-          <button onClick={() => scrollToPosition(activePosition - 1)} aria-label={language === 'zh' ? '上一张' : 'Previous slide'}><ChevronLeft size={19} /></button>
-          <button onClick={() => scrollToPosition(activePosition + 1)} aria-label={language === 'zh' ? '下一张' : 'Next slide'}><ChevronRight size={19} /></button>
-        </div>
+        <button className="hero-play" onClick={() => setPlaying((value) => !value)} aria-label={playing ? (language === 'zh' ? '暂停轮播' : 'Pause carousel') : (language === 'zh' ? '播放轮播' : 'Play carousel')}>
+          {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
+        </button>
       </div>
     </section>
   );
