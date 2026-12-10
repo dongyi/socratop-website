@@ -26,8 +26,8 @@ body {
 .hero-carousel-track::-webkit-scrollbar { display: none; }
 .hero-slide { position: relative; flex: 0 0 min(88vw, 1400px); min-width: 0; min-height: min(760px, 80svh); display: flex; align-items: center; overflow: hidden; border-radius: 1.5rem; scroll-snap-align: center; }
 .hero-slide-image, .hero-slide-shade { position: absolute; inset: 0; }
-.hero-slide-image { background-position: center; background-size: cover; transform: scale(1); transition: transform 1100ms cubic-bezier(0.23, 1, 0.32, 1); }
-.hero-slide.is-active .hero-slide-image { transform: scale(1.045); }
+.hero-slide-image { background-position: center; background-size: cover; transform: scale(1.02); filter: blur(4px) brightness(.72); transition: transform 1100ms cubic-bezier(0.23, 1, 0.32, 1), filter 650ms cubic-bezier(0.23, 1, 0.32, 1); }
+.hero-slide.is-active .hero-slide-image { transform: scale(1.045); filter: blur(0) brightness(1); }
 .hero-slide-1 .hero-slide-image { background-image: url('/images/hero-run.jpg'); }
 .hero-slide-2 .hero-slide-image { background-image: url('/images/hero-airpods.jpg'); }
 .hero-slide-3 .hero-slide-image { background-image: url('/images/hero-rhythm.jpg'); }
