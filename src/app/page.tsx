@@ -1,9 +1,9 @@
 'use client';
 
 import Image from "next/image";
-import { Footprints, Gauge, HeartPulse } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Header from "@/components/Header";
+import HeroCarousel from "@/components/HeroCarousel";
 
 export default function Home() {
   const { t, language } = useLanguage();
@@ -52,145 +52,7 @@ export default function Home() {
 
       <div className="min-h-screen bg-[#080808] text-white overflow-x-hidden">
 
-        {/* ── HERO ── */}
-        <section className="relative min-h-screen flex items-center overflow-hidden pt-16">
-
-          {/* Ambient glow blobs */}
-          <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-orange-600/8 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-lime-500/6 rounded-full blur-[100px] pointer-events-none" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-orange-500/4 rounded-full blur-[140px] pointer-events-none" />
-
-          {/* Subtle grid */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage:
-                'linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)',
-              backgroundSize: '64px 64px',
-            }}
-          />
-
-          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
-            <div className="grid lg:grid-cols-2 gap-12 items-center lg:min-h-[calc(100svh-4rem)] py-12 md:py-16">
-
-              {/* ── Left: Text ── */}
-              <div className="flex flex-col justify-center">
-                <h1 className="text-[2rem] sm:text-balance sm:text-5xl 2xl:text-6xl font-black leading-[1.08] tracking-[-0.035em] mb-5">
-                  <span className="block">{t('cadence_hero_title')}</span>
-                  <span className="block text-orange-400">{t('cadence_hero_title_emphasis')}</span>
-                </h1>
-                <p className="text-gray-300 text-base sm:text-lg mb-6 max-w-xl leading-relaxed">
-                  {t('cadence_hero_description')}
-                </p>
-
-                <ul className="flex flex-wrap gap-x-6 gap-y-3 mb-8 text-sm font-semibold text-white">
-                  {[
-                    { label: t('pace'), Icon: Gauge },
-                    { label: t('heart_rate'), Icon: HeartPulse },
-                    { label: t('cadence_metric'), Icon: Footprints },
-                  ].map(({ label, Icon }) => (
-                    <li key={label} className="flex items-center gap-2">
-                      <Icon aria-hidden="true" className="size-5 text-orange-400" />
-                      {label}
-                    </li>
-                  ))}
-                </ul>
-
-                {/* CTAs */}
-                <div className="flex flex-wrap gap-4">
-                  <a
-                    href="https://apps.apple.com/app/cadence180/id6746228613"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-3 bg-orange-500 hover:bg-orange-400 active:scale-95 text-black font-bold px-7 py-3.5 rounded-full transition-all duration-200 shadow-lg shadow-orange-500/25"
-                  >
-                    <svg aria-hidden="true" className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.19 1.29-2.17 3.85.03 3.05 2.67 4.06 2.7 4.07-.03.07-.42 1.44-1.38 2.66M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                    </svg>
-                    <span>{t('cadence_app_store_cta')}</span>
-                  </a>
-                  <a
-                    href="#airpods-setup"
-                    className="flex items-center gap-3 border border-white/15 hover:border-white/30 text-white px-7 py-3.5 rounded-full transition-colors duration-200 hover:bg-white/5"
-                  >
-                    {t('cadence_setup_link')}
-                    <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </a>
-                </div>
-
-                <p className="mt-5 max-w-lg text-sm leading-relaxed text-gray-400">
-                  {t('cadence_requirements')}
-                </p>
-              </div>
-
-              {/* ── Right: Floating Phone Mockups ── */}
-              <div className="relative h-[580px] hidden lg:flex items-center justify-center">
-
-                {/* Glow underneath phones */}
-                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[360px] h-[180px] bg-orange-500/15 rounded-full blur-3xl" />
-
-                {/* Phone Left */}
-                <div
-                  className="absolute z-10 transition-transform duration-700 hover:-translate-y-2"
-                  style={{ left: '2%', top: '50%', transform: 'translateY(-46%) rotate(-12deg)' }}
-                >
-                  <div className="w-[155px] h-[335px] rounded-[32px] border border-white/15 bg-black shadow-2xl overflow-hidden ring-1 ring-white/5 opacity-80 hover:opacity-95 transition-opacity">
-                    <Image
-                      src="/images/1.png"
-                      alt="Cadence Metronome"
-                      width={155}
-                      height={335}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* Phone Center — largest, front */}
-                <div
-                  className="absolute z-20 transition-transform duration-700 hover:-translate-y-3"
-                  style={{ left: '50%', top: '50%', transform: 'translate(-50%, -50%)' }}
-                >
-                  {/* Orange glow ring */}
-                  <div className="absolute inset-[-8px] rounded-[44px] bg-orange-500/20 blur-xl" />
-                  <div className="relative w-[185px] h-[400px] rounded-[38px] border-2 border-orange-500/30 bg-black shadow-[0_30px_80px_rgba(249,115,22,0.2)] overflow-hidden ring-1 ring-orange-500/10">
-                    <Image
-                      src="/images/2.png"
-                      alt="Cadence Running"
-                      width={185}
-                      height={400}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* Phone Right */}
-                <div
-                  className="absolute z-10 transition-transform duration-700 hover:-translate-y-2"
-                  style={{ right: '2%', top: '50%', transform: 'translateY(-54%) rotate(12deg)' }}
-                >
-                  <div className="w-[155px] h-[335px] rounded-[32px] border border-white/15 bg-black shadow-2xl overflow-hidden ring-1 ring-white/5 opacity-80 hover:opacity-95 transition-opacity">
-                    <Image
-                      src="/images/3.png"
-                      alt="Cadence Progress"
-                      width={155}
-                      height={335}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Mobile: single phone */}
-              <div className="flex justify-center lg:hidden">
-                <div className="w-[180px] h-[390px] rounded-[36px] border-2 border-orange-500/30 bg-black shadow-[0_20px_60px_rgba(249,115,22,0.2)] overflow-hidden">
-                  <Image src="/images/2.png" alt="Cadence App" width={180} height={390} className="w-full h-full object-cover" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <HeroCarousel language={language} />
 
         {/* ── DIVIDER ── */}
         <div className="h-px bg-gradient-to-r from-transparent via-orange-500/30 to-transparent mx-8" />

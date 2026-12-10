@@ -1,0 +1,66 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+type Language = 'en' | 'zh';
+
+const slides = {
+  en: [
+    { eyebrow: 'RUN LIGHT', title: 'Everything you need.\nNothing on your wrist.', description: 'Run with your iPhone and AirPods Pro 3. Get your pace, cadence and heart rate as you go.', detail: 'Heart rate with AirPods Pro 3 on iOS 26 or later.' },
+    { eyebrow: 'STAY IN THE MOMENT', title: 'Your run,\nin your ear.', description: 'Hear your pace, heart rate and cadence without breaking your stride or looking at a screen.', detail: 'Spoken updates, right when you need them.' },
+    { eyebrow: 'FIND YOUR RHYTHM', title: 'Every step\nhas a rhythm.', description: 'Set your cadence, follow the beat and find a rhythm that feels like yours.', detail: 'Adjustable running metronome · 160–200 BPM' },
+  ],
+  zh: [
+    { eyebrow: '轻装出发', title: '跑步所需，\n不必戴在手上。', description: '带上 iPhone 和 AirPods Pro 3，跑步时掌握配速、步频和心率。', detail: 'AirPods Pro 3 心率功能需要 iOS 26 或更高版本。' },
+    { eyebrow: '专注此刻', title: '你的跑步数据，\n说给你听。', description: '配速、心率、步频实时语音播报，不用低头，也不用打断节奏。', detail: '在需要的时候，听见自己的状态。' },
+    { eyebrow: '找到节奏', title: '每一步，\n都有自己的节奏。', description: '设定目标步频，跟随节拍，跑出适合自己的韵律。', detail: '可调节跑步节拍器 · 160–200 BPM' },
+  ],
+};
+
+export default function HeroCarousel({ language }: { language: Language }) {
+  const [current, setCurrent] = useState(0);
+  const touchStart = useRef<number | null>(null);
+  const content = slides[language];
+  const move = (step: number) => setCurrent((index) => (index + step + content.length) % content.length);
+
+  return (
+    <section className="hero-carousel" aria-roledescription="carousel" aria-label={language === 'zh' ? 'Cadence180 产品特色' : 'Cadence180 highlights'} onKeyDown={(event) => {
+      if (event.key === 'ArrowRight') move(1);
+      if (event.key === 'ArrowLeft') move(-1);
+    }} onTouchStart={(event) => { touchStart.current = event.touches[0].clientX; }} onTouchEnd={(event) => {
+      if (touchStart.current === null) return;
+      const distance = event.changedTouches[0].clientX - touchStart.current;
+      if (Math.abs(distance) > 50) move(distance < 0 ? 1 : -1);
+      touchStart.current = null;
+    }}>
+      <div className="hero-carousel-track" style={{ transform: `translateX(-${current * 100}%)` }}>
+        {content.map((slide, index) => (
+          <article className={`hero-slide hero-slide-${index + 1}`} key={slide.eyebrow} aria-hidden={current !== index}>
+            <div className="hero-slide-image" />
+            <div className="hero-slide-shade" />
+            <div className="hero-slide-content">
+              <p className="hero-eyebrow">CADENCE180 <span> / </span> {slide.eyebrow}</p>
+              <h1>{slide.title}</h1>
+              <p className="hero-description">{slide.description}</p>
+              <div className="hero-actions">
+                <a href="https://apps.apple.com/app/cadence180/id6746228613" target="_blank" rel="noopener noreferrer" tabIndex={current === index ? 0 : -1}>{language === 'zh' ? '在 App Store 下载' : 'Download on the App Store'}</a>
+                <a href="#cadence-features" tabIndex={current === index ? 0 : -1}>{language === 'zh' ? '探索更多' : 'Explore features'}</a>
+              </div>
+              <p className="hero-detail">{slide.detail}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="hero-controls">
+        <div className="hero-pagination" aria-label={language === 'zh' ? '选择画面' : 'Choose slide'}>
+          {content.map((slide, index) => <button key={slide.eyebrow} className={index === current ? 'active' : ''} onClick={() => setCurrent(index)} aria-label={`${language === 'zh' ? '第' : 'Slide '}${index + 1}${language === 'zh' ? '张' : ''}: ${slide.eyebrow}`} aria-current={index === current ? 'true' : undefined} />)}
+        </div>
+        <div className="hero-arrows">
+          <button onClick={() => move(-1)} aria-label={language === 'zh' ? '上一张' : 'Previous slide'}><ChevronLeft size={19} /></button>
+          <button onClick={() => move(1)} aria-label={language === 'zh' ? '下一张' : 'Next slide'}><ChevronRight size={19} /></button>
+        </div>
+      </div>
+    </section>
+  );
+}

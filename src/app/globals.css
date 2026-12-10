@@ -19,3 +19,34 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Cadence180 product story */
+.hero-carousel { position: relative; overflow: hidden; background: #090c10; color: white; }
+.hero-carousel-track { display: flex; transition: transform 750ms cubic-bezier(.22, 1, .36, 1); }
+.hero-slide { position: relative; flex: 0 0 100%; min-width: 0; min-height: min(900px, 100svh); display: flex; align-items: center; overflow: hidden; }
+.hero-slide-image, .hero-slide-shade { position: absolute; inset: 0; }
+.hero-slide-image { background-position: center; background-size: cover; }
+.hero-slide-1 .hero-slide-image { background-image: url('/images/hero-run.jpg'); }
+.hero-slide-2 .hero-slide-image { background-image: url('/images/hero-airpods.jpg'); }
+.hero-slide-3 .hero-slide-image { background-image: url('/images/hero-rhythm.jpg'); }
+.hero-slide-shade { background: linear-gradient(90deg, rgba(5,8,12,.96) 0%, rgba(5,8,12,.84) 35%, rgba(5,8,12,.18) 75%), linear-gradient(0deg, rgba(5,8,12,.7), transparent 32%); }
+.hero-slide-content { z-index: 1; width: min(100% - 3rem, 1280px); margin: 0 auto; padding: 10rem 0 9rem; }
+.hero-eyebrow { color: #f5b98d; font-size: .8rem; font-weight: 700; letter-spacing: .19em; margin-bottom: 1.7rem; }
+.hero-eyebrow span { color: rgba(255,255,255,.35); margin: 0 .45rem; }
+.hero-slide h1 { max-width: 800px; white-space: pre-line; font-size: clamp(3rem, 6.2vw, 6.5rem); line-height: 1.04; font-weight: 700; letter-spacing: -.055em; text-wrap: balance; }
+.hero-description { max-width: 510px; margin-top: 1.6rem; color: #d0d3d5; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.6; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2.25rem; font-size: 1rem; font-weight: 600; }
+.hero-actions a:first-child { background: white; color: #111; border-radius: 999px; padding: .85rem 1.35rem; transition: background .2s; }
+.hero-actions a:first-child:hover { background: #f5b98d; }
+.hero-actions a:last-child { color: white; border-bottom: 1px solid rgba(255,255,255,.55); padding: .4rem 0; }
+.hero-detail { color: #b1b5ba; font-size: .875rem; margin-top: 2rem; }
+.hero-controls { position: absolute; z-index: 2; bottom: 2.5rem; left: 50%; transform: translateX(-50%); width: min(100% - 3rem, 1280px); display: flex; align-items: center; justify-content: space-between; }
+.hero-pagination, .hero-arrows { display: flex; gap: .6rem; align-items: center; }
+.hero-pagination button { width: 2rem; height: 2rem; display: grid; place-items: center; }
+.hero-pagination button::after { content: ''; width: 8px; height: 8px; background: rgba(255,255,255,.45); border-radius: 999px; transition: width .3s, background .3s; }
+.hero-pagination button.active::after { width: 24px; background: white; }
+.hero-arrows button { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(0,0,0,.2); transition: background .2s; }
+.hero-arrows button:hover { background: rgba(255,255,255,.2); }
+.hero-carousel button:focus-visible, .hero-carousel a:focus-visible { outline: 2px solid #f5b98d; outline-offset: 4px; }
+@media (max-width: 767px) { .hero-slide { min-height: 760px; min-height: max(700px, 100svh); align-items: flex-end; } .hero-slide-image { background-position: 67% center; } .hero-slide-shade { background: linear-gradient(0deg, #080b10 0%, rgba(8,11,16,.93) 36%, rgba(8,11,16,.15) 100%); } .hero-slide-content { padding: 9rem 0 8rem; } .hero-slide h1 { font-size: clamp(2.8rem, 10vw, 4.5rem); } .hero-description { font-size: 1.05rem; } .hero-controls { bottom: 1.75rem; } }
+@media (prefers-reduced-motion: reduce) { .hero-carousel-track, .hero-pagination button::after { transition: none; } }
