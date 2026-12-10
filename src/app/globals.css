@@ -32,8 +32,8 @@ body {
 .hero-slide-2 .hero-slide-image { background-image: url('/images/hero-airpods.jpg'); }
 .hero-slide-3 .hero-slide-image { background-image: url('/images/hero-rhythm.jpg'); }
 .hero-slide-shade { background: linear-gradient(90deg, rgba(5,8,12,.96) 0%, rgba(5,8,12,.84) 35%, rgba(5,8,12,.18) 75%), linear-gradient(0deg, rgba(5,8,12,.7), transparent 32%); }
-.hero-slide-content { z-index: 1; width: min(100% - 5rem, 1200px); margin: 0 auto; padding: 8rem 0 6rem; opacity: 0; transform: translateY(14px); transition: opacity 450ms cubic-bezier(0.23, 1, 0.32, 1), transform 600ms cubic-bezier(0.23, 1, 0.32, 1); }
-.hero-slide.is-active .hero-slide-content { opacity: 1; transform: translateY(0); transition-delay: 120ms; }
+.hero-slide-content { z-index: 1; width: min(100% - 5rem, 1200px); margin: 0 auto; padding: 8rem 0 6rem; opacity: 0; transform: translateY(18px); transition: opacity 160ms ease, transform 160ms ease; }
+.hero-slide.is-settled .hero-slide-content { opacity: 1; transform: translateY(0); transition: opacity 480ms cubic-bezier(0.23, 1, 0.32, 1), transform 580ms cubic-bezier(0.23, 1, 0.32, 1); }
 .hero-eyebrow { color: #f5b98d; font-size: .8rem; font-weight: 700; letter-spacing: .19em; margin-bottom: 1.7rem; }
 .hero-eyebrow span { color: rgba(255,255,255,.35); margin: 0 .45rem; }
 .hero-slide h1 { max-width: 800px; white-space: pre-line; font-size: clamp(3rem, 6.2vw, 6.5rem); line-height: 1.04; font-weight: 700; letter-spacing: -.055em; text-wrap: balance; }

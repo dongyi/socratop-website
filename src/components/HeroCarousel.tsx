@@ -21,6 +21,7 @@ const slides = {
 export default function HeroCarousel({ language }: { language: Language }) {
   const [current, setCurrent] = useState(0);
   const [activePosition, setActivePosition] = useState(1);
+  const [settled, setSettled] = useState(true);
   const track = useRef<HTMLDivElement>(null);
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const content = slides[language];
@@ -42,6 +43,7 @@ export default function HeroCarousel({ language }: { language: Language }) {
   const handleScroll = () => {
     const container = track.current;
     if (!container) return;
+    setSettled(false);
     const center = container.scrollLeft + container.clientWidth / 2;
     const cards = Array.from(container.children) as HTMLElement[];
     const position = cards.reduce((closest, card, index) =>
@@ -56,6 +58,7 @@ export default function HeroCarousel({ language }: { language: Language }) {
         scrollToPosition(destination, 'instant' as ScrollBehavior);
         setActivePosition(destination);
       }
+      setSettled(true);
     }, 180);
   };
 
@@ -69,7 +72,7 @@ export default function HeroCarousel({ language }: { language: Language }) {
           const index = (position + 2) % 3;
           const active = activePosition === position;
           return (
-            <article className={`hero-slide hero-slide-${index + 1}${active ? ' is-active' : ''}`} key={position} aria-hidden={!active}>
+            <article className={`hero-slide hero-slide-${index + 1}${active ? ' is-active' : ''}${active && settled ? ' is-settled' : ''}`} key={position} aria-hidden={!active}>
               <div className="hero-slide-image" />
               <div className="hero-slide-shade" />
               <div className="hero-slide-content">
