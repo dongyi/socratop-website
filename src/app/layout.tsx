@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 const title = "Cadence180 | Run with AirPods Pro 3, No Watch Needed";
 const description =
-  "Hear your pace, heart rate, and cadence while you run with Cadence180, iPhone, and AirPods Pro 3. No running watch needed.";
+  "Run with your iPhone and AirPods Pro 3. Cadence180 announces your pace, heart rate, and cadence, and helps you find your rhythm without a running watch.";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://runner.socratop.com'),
