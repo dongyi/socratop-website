@@ -152,15 +152,15 @@ export default function Home() {
 
         {/* ── APP SCREENSHOTS ── */}
         <section className="py-24 px-6 lg:px-8 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[#0c0c0c]" />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-orange-500/40 to-transparent" />
+          <div className="absolute inset-0 bg-[#f8ded1]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_10%,#ffe9cc_0%,transparent_45%),radial-gradient(ellipse_at_85%_85%,#f9bcae_0%,transparent_45%)]" />
 
           <div className="relative max-w-7xl mx-auto">
             <div className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 bg-orange-500/10 rounded-full px-4 py-1.5 mb-6">
-                <span className="text-orange-400 text-xs font-bold tracking-[0.15em] uppercase">See it in action</span>
+              <div className="inline-flex items-center gap-2 bg-[#9c3c28]/10 rounded-full px-4 py-1.5 mb-6">
+                <span className="text-[#8d3424] text-xs font-bold tracking-[0.15em] uppercase">See it in action</span>
               </div>
-              <h2 className="text-5xl md:text-6xl font-black tracking-tight">
+              <h2 className="text-5xl md:text-6xl font-black tracking-tight text-[#2e1b20]">
                 {t('see_in_action')}
               </h2>
             </div>
@@ -190,8 +190,8 @@ export default function Home() {
                       />
                     </div>
                   </div>
-                  <h3 className="text-base font-bold mb-2 text-white">{item.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
+                  <h3 className="text-base font-bold mb-2 text-[#2e1b20]">{item.title}</h3>
+                  <p className="text-[#684b4d] text-sm leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
