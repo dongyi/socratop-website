@@ -7,6 +7,26 @@ import HeroCarousel from "@/components/HeroCarousel";
 
 export default function Home() {
   const { t, language } = useLanguage();
+  const faqItems = language === 'zh' ? [
+    { question: 'Cadence180 是什么？', answer: 'Cadence180 是一款跑步应用，提供节拍器、GPS 追踪和语音指导，帮助跑者掌握节奏。' },
+    { question: '可以使用 AirPods Pro 3 监测心率吗？', answer: '可以。使用 iOS 26 或更高版本的 iPhone，连接 AirPods Pro 3 并开启心率监测。' },
+    { question: '如何分析 FIT 文件？', answer: '使用运动分析工具上传 FIT 文件，即可查看心率、配速、功率和训练记录等数据。' },
+    { question: '可以连接 Strava 吗？', answer: '可以。通过个人中心连接 Strava，即可使用相关运动数据功能。' },
+  ] : [
+    { question: 'What is Cadence180?', answer: 'Cadence180 is a running app with a metronome, GPS tracking and voice coaching to help you find your rhythm.' },
+    { question: 'Can I monitor heart rate with AirPods Pro 3?', answer: 'Yes. Connect AirPods Pro 3 to an iPhone running iOS 26 or later and enable heart rate monitoring.' },
+    { question: 'How can I analyze a FIT file?', answer: 'Upload a FIT file in the workout analyzer to explore metrics such as heart rate, pace, power and session data.' },
+    { question: 'Can I connect Strava?', answer: 'Yes. Connect Strava in your personal profile to use the associated activity data features.' },
+  ];
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -47,6 +67,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <Header />
 
@@ -279,6 +303,23 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── FAQ ── */}
+        <section id="faq" className="py-24 px-6 lg:px-8 bg-[#fff6ef]">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-center mb-12">
+              {language === 'zh' ? '常见问题' : 'Frequently asked questions'}
+            </h2>
+            <div className="space-y-4">
+              {faqItems.map((item) => (
+                <article key={item.question} className="rounded-2xl bg-[#fae4d9] p-6 md:p-7">
+                  <h3 className="text-lg font-bold text-[#2e1b20]">{item.question}</h3>
+                  <p className="mt-3 text-[#70524b] leading-relaxed">{item.answer}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
