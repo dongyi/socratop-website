@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Socratop Team" }],
   creator: "Socratop Team",
   publisher: "Socratop",
-  applicationName: "Socratop",
+  applicationName: "Cadence180",
   category: "Fitness",
   robots: {
     index: true,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     url: '/',
     title,
     description,
-    siteName: 'Socratop',
+    siteName: 'Cadence180',
   },
   twitter: {
     card: 'summary',

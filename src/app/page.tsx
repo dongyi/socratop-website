@@ -325,9 +325,7 @@ export default function Home() {
         <footer className="py-8 px-6 lg:px-8">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <span className="text-[#2e1b20] font-black tracking-tight">SOCRATOP</span>
-              <span className="text-[#88645c] text-xs">×</span>
-              <span className="text-[#a54530] text-xs font-medium">CADENCE</span>
+              <span className="text-[#2e1b20] font-black tracking-tight">Cadence180</span>
             </div>
             <p className="text-[#79574f] text-sm">{t('footer_copyright')}</p>
             {language === 'zh' && (
