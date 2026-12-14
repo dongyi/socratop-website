@@ -29,12 +29,12 @@ export default function Header() {
   const isHomePage = pathname === '/';
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-gray-800">
+    <header className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b ${isHomePage ? "bg-[#fff6ef]/95 border-[#e8cbbf]" : "bg-black/90 border-gray-800"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo/Brand */}
           <div className="flex items-center gap-2 sm:gap-4 lg:gap-8 min-w-0 flex-1">
-            <Link href="/" className="text-lg sm:text-xl font-bold text-white hover:text-gray-300 transition-colors shrink-0">
+            <Link href="/" className={`text-lg sm:text-xl font-bold transition-colors shrink-0 ${isHomePage ? "text-[#2e1b20] hover:text-[#a54530]" : "text-white hover:text-gray-300"}`}>
               Socratop
             </Link>
 
@@ -107,7 +107,7 @@ export default function Header() {
                 <UserMenuDropdown className="shrink-0" />
               )
             )}
-            <LanguageToggle className="shrink-0" />
+            <LanguageToggle className="shrink-0" light={isHomePage} />
           </div>
         </div>
 

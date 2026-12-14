@@ -50,7 +50,7 @@ export default function Home() {
       />
       <Header />
 
-      <div className="min-h-screen bg-[#080808] text-white overflow-x-hidden">
+      <div className="min-h-screen bg-[#fff6ef] text-[#2e1b20] overflow-x-hidden">
 
         <HeroCarousel language={language} />
 
@@ -66,12 +66,12 @@ export default function Home() {
                 <h2 id="airpods-setup" className="scroll-mt-28 text-4xl md:text-5xl font-black leading-tight tracking-tight mb-5">
                   {t('cadence_setup_title')}
                 </h2>
-                <ol className="mb-8 max-w-lg list-decimal space-y-3 pl-6 text-base leading-relaxed text-gray-300 marker:font-semibold marker:text-orange-400">
+                <ol className="mb-8 max-w-lg list-decimal space-y-3 pl-6 text-base leading-relaxed text-[#624943] marker:font-semibold marker:text-[#a54530]">
                   <li>{t('cadence_setup_pair')}</li>
                   <li>{t('cadence_setup_permissions')}</li>
                   <li>{t('cadence_setup_start')}</li>
                 </ol>
-                <p className="mb-6 max-w-lg text-sm leading-relaxed text-gray-400">
+                <p className="mb-6 max-w-lg text-sm leading-relaxed text-[#70524b]">
                   {t('cadence_metric_sources')}
                 </p>
                 <a
@@ -134,12 +134,12 @@ export default function Home() {
                 ].map((f) => (
                   <div
                     key={f.num}
-                    className="group relative bg-white/3 hover:bg-white/6 rounded-2xl p-5 transition-all duration-300"
+                    className="group relative bg-[#fae4d9] hover:bg-[#f6d4c6] rounded-2xl p-5 transition-all duration-300"
                   >
-                    <div className="text-orange-500 mb-4">{f.icon}</div>
-                    <div className="text-[10px] text-orange-400/60 font-bold tracking-widest mb-1">{f.num}</div>
-                    <h4 className="text-sm font-bold text-white mb-2">{f.title}</h4>
-                    <p className="text-gray-500 text-xs leading-relaxed">{f.desc}</p>
+                    <div className="text-[#a54530] mb-4">{f.icon}</div>
+                    <div className="text-[10px] text-[#a54530] font-bold tracking-widest mb-1">{f.num}</div>
+                    <h4 className="text-sm font-bold text-[#2e1b20] mb-2">{f.title}</h4>
+                    <p className="text-[#70524b] text-xs leading-relaxed">{f.desc}</p>
                   </div>
                 ))}
               </div>
@@ -148,7 +148,7 @@ export default function Home() {
         </section>
 
         {/* ── DIVIDER ── */}
-        <div className="h-px bg-gradient-to-r from-transparent via-white/8 to-transparent mx-8" />
+        <div className="h-px bg-gradient-to-r from-transparent via-[#d69b87]/40 to-transparent mx-8" />
 
         {/* ── APP SCREENSHOTS ── */}
         <section className="py-24 px-6 lg:px-8 relative overflow-hidden">
@@ -206,9 +206,9 @@ export default function Home() {
           <div className="max-w-7xl mx-auto">
 
             <div className="flex items-center gap-3 mb-6">
-              <div className="h-px flex-1 bg-white/8" />
-              <span className="text-orange-400 text-xs font-bold tracking-[0.2em] uppercase">Data Platform</span>
-              <div className="h-px flex-1 bg-white/8" />
+              <div className="h-px flex-1 bg-[#d69b87]/40" />
+              <span className="text-[#a54530] text-xs font-bold tracking-[0.2em] uppercase">Data Platform</span>
+              <div className="h-px flex-1 bg-[#d69b87]/40" />
             </div>
 
             <div className="grid lg:grid-cols-2 gap-16 items-start mb-16">
@@ -216,10 +216,10 @@ export default function Home() {
                 <h2 className="text-5xl md:text-6xl font-black leading-tight tracking-tight mb-6">
                   {t('data_platform_title')}
                 </h2>
-                <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-lg">
+                <p className="text-[#70524b] text-lg leading-relaxed mb-8 max-w-lg">
                   {t('data_platform_subtitle')}
                 </p>
-                <p className="text-gray-600 text-sm leading-relaxed max-w-sm">
+                <p className="text-[#79574f] text-sm leading-relaxed max-w-sm">
                   {t('data_platform_subtitle')}
                 </p>
               </div>
@@ -266,14 +266,14 @@ export default function Home() {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="group flex items-start gap-4 bg-white/3 hover:bg-white/5 rounded-2xl px-5 py-4 transition-all duration-300"
+                    className="group flex items-start gap-4 bg-[#fae4d9] hover:bg-[#f6d4c6] rounded-2xl px-5 py-4 transition-all duration-300"
                   >
-                    <div className="text-orange-400 mt-0.5 shrink-0">{item.icon}</div>
+                    <div className="text-[#a54530] mt-0.5 shrink-0">{item.icon}</div>
                     <div>
-                      <div className="text-white font-semibold text-sm mb-1">{item.title}</div>
-                      <div className="text-gray-500 text-xs leading-relaxed">{item.desc}</div>
+                      <div className="text-[#2e1b20] font-semibold text-sm mb-1">{item.title}</div>
+                      <div className="text-[#70524b] text-xs leading-relaxed">{item.desc}</div>
                     </div>
-                    <svg className="w-4 h-4 text-white/20 group-hover:text-orange-400/50 ml-auto mt-0.5 shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-[#88645c] group-hover:text-[#a54530] ml-auto mt-0.5 shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </div>
@@ -285,36 +285,36 @@ export default function Home() {
 
         {/* ── CONTACT ── */}
         <section id="contact" className="py-24 px-6 lg:px-8 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[#0a0a0a]" />
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
+          <div className="absolute inset-0 bg-[#f8ddd2]" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#d69b87]/40 to-transparent" />
           <div className="absolute bottom-0 left-1/4 w-[500px] h-[300px] bg-orange-600/6 rounded-full blur-[80px] pointer-events-none" />
 
           <div className="relative max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-white/5 rounded-full px-4 py-1.5 mb-8">
-              <span className="text-gray-400 text-xs font-bold tracking-[0.15em] uppercase">Contact</span>
+            <div className="inline-flex items-center gap-2 bg-white/60 rounded-full px-4 py-1.5 mb-8">
+              <span className="text-[#70524b] text-xs font-bold tracking-[0.15em] uppercase">Contact</span>
             </div>
 
             <h2 className="text-6xl md:text-7xl font-black tracking-tight mb-6 leading-none">
               {t('contact_title')}
             </h2>
-            <p className="text-gray-400 text-lg mb-12 max-w-lg mx-auto">
+            <p className="text-[#70524b] text-lg mb-12 max-w-lg mx-auto">
               {t('contact_description')}
             </p>
 
             <a
               href="mailto:juvenpp@gmail.com?subject=Cadence App Inquiry"
-              className="group inline-flex items-center gap-4 bg-white/5 hover:bg-white/8 rounded-2xl px-8 py-5 transition-all duration-300"
+              className="group inline-flex items-center gap-4 bg-white/60 hover:bg-white/80 rounded-2xl px-8 py-5 transition-all duration-300"
             >
               <div className="w-10 h-10 bg-orange-500/15 rounded-full flex items-center justify-center group-hover:bg-orange-500/25 transition-colors">
-                <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-[#a54530]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
               <div className="text-left">
-                <div className="text-white font-bold">{t('email_us')}</div>
-                <div className="text-orange-400 text-sm">juvenpp@gmail.com</div>
+                <div className="text-[#2e1b20] font-bold">{t('email_us')}</div>
+                <div className="text-[#a54530] text-sm">juvenpp@gmail.com</div>
               </div>
-              <svg className="w-5 h-5 text-gray-600 group-hover:text-orange-400 ml-4 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-[#79574f] group-hover:text-[#a54530] ml-4 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
@@ -325,17 +325,17 @@ export default function Home() {
         <footer className="py-8 px-6 lg:px-8">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <span className="text-white font-black tracking-tight">SOCRATOP</span>
-              <span className="text-white/20 text-xs">×</span>
-              <span className="text-orange-400 text-xs font-medium">CADENCE</span>
+              <span className="text-[#2e1b20] font-black tracking-tight">SOCRATOP</span>
+              <span className="text-[#88645c] text-xs">×</span>
+              <span className="text-[#a54530] text-xs font-medium">CADENCE</span>
             </div>
-            <p className="text-gray-600 text-sm">{t('footer_copyright')}</p>
+            <p className="text-[#79574f] text-sm">{t('footer_copyright')}</p>
             {language === 'zh' && (
               <a
                 href="https://beian.miit.gov.cn/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-600 hover:text-gray-400 text-xs transition-colors"
+                className="text-[#79574f] hover:text-[#70524b] text-xs transition-colors"
               >
                 {t('icp_filing')}
               </a>
