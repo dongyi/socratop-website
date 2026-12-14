@@ -1,16 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
+
+const title = 'FIT File Workout Analyzer | Socratop';
+const description = 'Upload a FIT workout file and explore your training data with charts for heart rate, pace, power, and more. Review your session in Socratop.';
 
 export const metadata: Metadata = {
-  title: "Free FIT File Analyzer for Running Data",
-  description:
-    "Upload FIT files to inspect running metrics including heart rate, pace, power, time, and training-session data in one place.",
-  alternates: { canonical: "/workout-analyzer" },
-  openGraph: {
-    title: "Free FIT File Analyzer for Running Data | Socratop",
-    description:
-      "Inspect FIT running data including heart rate, pace, power, time, and training sessions.",
-    url: "/workout-analyzer",
-  },
+  title,
+  description,
+  alternates: { canonical: '/workout-analyzer/' },
+  openGraph: { type: 'website', title, description, url: '/workout-analyzer/', siteName: 'Socratop' },
+  twitter: { card: 'summary', title, description },
 };
 
 export default function WorkoutAnalyzerLayout({ children }: { children: React.ReactNode }) {

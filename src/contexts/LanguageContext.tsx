@@ -24,6 +24,23 @@ const translations = {
     nav_sign_in_or_register: "Sign in or Register",
 
     // Homepage Hero
+    cadence_hero_title: "Run with AirPods Pro 3.",
+    cadence_hero_title_emphasis: "Leave the watch at home.",
+    cadence_hero_description:
+      "Pair your AirPods Pro 3 with your iPhone. Cadence180 reads out your running stats while you run, so your phone can stay in your pocket.",
+    cadence_metric: "Cadence",
+    cadence_app_store_cta: "Download on the App Store",
+    cadence_setup_link: "How to set it up",
+    cadence_requirements:
+      "For AirPods heart rate, use iPhone with iOS 26 or later and enable heart rate monitoring on your AirPods Pro 3.",
+    cadence_setup_title: "Set up your first run",
+    cadence_setup_pair: "Connect your AirPods Pro 3 to your iPhone and put them in.",
+    cadence_setup_permissions:
+      "Allow Cadence180 to access heart rate and workout data in Apple Health. Enable location access for GPS tracking.",
+    cadence_setup_start:
+      "Enable the Running Coach in Cadence180 for spoken stats, then start an outdoor run.",
+    cadence_metric_sources:
+      "AirPods Pro 3 measure heart rate. Cadence180 calculates pace from workout distance and time, and cadence from step data.",
     title: "Socratop - Professional Sports Data Platform",
     description:
       "Professional sports data platform connecting athletes, analyzing performance data, and enhancing training effectiveness.",
@@ -181,6 +198,12 @@ const translations = {
     background_support: "Background Support",
     background_support_desc:
       "Continues running in the background with audio cues",
+    screenshot_home_title: "Ready to Run",
+    screenshot_home_desc: "Set your cadence and get ready with your iPhone and AirPods.",
+    screenshot_coach_title: "Running Coach",
+    screenshot_coach_desc: "Choose your coaching style and get guidance during your run.",
+    screenshot_settings_title: "Your Run, Your Way",
+    screenshot_settings_desc: "Customize your coaching, voice announcements, and tracking.",
     metronome_control: "Metronome Control",
     metronome_control_desc:
       "Fine-tune your running rhythm with precise BPM control",
@@ -396,6 +419,23 @@ const translations = {
     nav_sign_in_or_register: "登录或注册",
 
     // Homepage Hero
+    cadence_hero_title: "戴上 AirPods Pro 3，",
+    cadence_hero_title_emphasis: "跑步不用戴表。",
+    cadence_hero_description:
+      "带上 iPhone，打开 Cadence180。跑步数据直接播报到耳机，手机放口袋就好。",
+    cadence_metric: "步频",
+    cadence_app_store_cta: "在 App Store 下载",
+    cadence_setup_link: "查看设置方法",
+    cadence_requirements:
+      "耳机测心率需要 iOS 26 或更高版本的 iPhone，并开启 AirPods Pro 3 的心率监测。",
+    cadence_setup_title: "第一次怎么跑",
+    cadence_setup_pair: "把 AirPods Pro 3 连上 iPhone，然后戴好耳机。",
+    cadence_setup_permissions:
+      "在 Apple 健康中允许 Cadence180 访问心率和体能训练数据。如需记录 GPS 路线，请开启定位权限。",
+    cadence_setup_start:
+      "在 Cadence180 中开启跑步教练，开始一次户外跑步，即可收听运动数据。",
+    cadence_metric_sources:
+      "心率由 AirPods Pro 3 测量。Cadence180 根据运动距离和用时计算配速，根据计步数据计算步频。",
     title: "Socratop - 专业运动数据平台",
     description: "专业的运动数据平台，连接运动员，分析运动表现，提升训练效果。",
     hero_title: "Socratop",
@@ -537,6 +577,12 @@ const translations = {
     // Additional features
     background_support: "后台支持",
     background_support_desc: "在后台继续运行，提供音频提示",
+    screenshot_home_title: "准备开跑",
+    screenshot_home_desc: "设定步频，带上 iPhone 和 AirPods 开始跑步。",
+    screenshot_coach_title: "跑步教练",
+    screenshot_coach_desc: "选择教练风格，在跑步时获得语音指导。",
+    screenshot_settings_title: "按你的方式跑",
+    screenshot_settings_desc: "自定义教练、语音播报和运动记录设置。",
     metronome_control: "节拍器控制",
     metronome_control_desc: "精确的BPM控制，调整您的跑步节奏",
     track_progress: "追踪进度",

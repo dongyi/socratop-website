@@ -1,16 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
+
+const title = 'Sports Equipment and Reviews | Socratop';
+const description = 'Browse sports equipment by brand and category, compare product details and ratings, and read reviews from the Socratop community.';
 
 export const metadata: Metadata = {
-  title: "Running Equipment Reviews and Ratings",
-  description:
-    "Browse sports equipment, compare community ratings, and read reviews to make better running-gear decisions.",
-  alternates: { canonical: "/equipment-browser" },
-  openGraph: {
-    title: "Running Equipment Reviews and Ratings | Socratop",
-    description:
-      "Browse sports equipment, compare community ratings, and read reviews for your next running-gear decision.",
-    url: "/equipment-browser",
-  },
+  title,
+  description,
+  alternates: { canonical: '/equipment-browser/' },
+  openGraph: { type: 'website', title, description, url: '/equipment-browser/', siteName: 'Socratop' },
+  twitter: { card: 'summary', title, description },
 };
 
 export default function EquipmentBrowserLayout({ children }: { children: React.ReactNode }) {

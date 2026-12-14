@@ -14,18 +14,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Cadence180 | Run with AirPods Pro 3, No Watch Needed";
+const description =
+  "Run with your iPhone and AirPods Pro 3. Cadence180 announces your pace, heart rate, and cadence, and helps you find your rhythm without a running watch.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://socratop.com'),
-  title: {
-    default: "Socratop | Running Tools, FIT Analysis & Cadence App",
-    template: "%s | Socratop",
-  },
-  description: "Socratop gives runners practical tools for cadence training, FIT file analysis, Strava-connected activity data, and equipment tracking.",
-  keywords: ["running cadence app", "FIT file analyzer", "running data analysis", "Strava integration", "running equipment tracker"],
+  metadataBase: new URL('https://runner.socratop.com'),
+  title,
+  description,
+  keywords: ["AirPods Pro 3 running app", "running without a watch", "running cadence", "outdoor running", "FIT file analysis", "Strava"],
   authors: [{ name: "Socratop Team" }],
   creator: "Socratop Team",
   publisher: "Socratop",
-  applicationName: "Socratop",
+  applicationName: "Cadence180",
   category: "Fitness",
   robots: {
     index: true,
@@ -42,18 +43,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: '/',
-    title: 'Socratop | Running Tools, FIT Analysis & Cadence App',
-    description: 'Tools for cadence training, FIT file analysis, Strava-connected activity data, and equipment tracking.',
-    siteName: 'Socratop',
+    title,
+    description,
+    siteName: 'Cadence180',
   },
   twitter: {
     card: 'summary',
-    title: 'Socratop | Running Tools, FIT Analysis & Cadence App',
-    description: 'Tools for cadence training, FIT file analysis, Strava-connected activity data, and equipment tracking.',
+    title,
+    description,
   },
-  alternates: {
-    canonical: '/',
-  },
+  alternates: { canonical: '/' },
 };
 
 export default function RootLayout({
@@ -62,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-US">
+    <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
