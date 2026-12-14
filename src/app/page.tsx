@@ -22,9 +22,9 @@ export default function Home() {
     },
     downloadUrl: 'https://apps.apple.com/app/cadence180/id6746228613',
     screenshot: [
-      'https://runner.socratop.com/images/1.png',
-      'https://runner.socratop.com/images/2.png',
-      'https://runner.socratop.com/images/3.png'
+      'https://runner.socratop.com/images/cadence-home.png',
+      'https://runner.socratop.com/images/cadence-coach.png',
+      'https://runner.socratop.com/images/cadence-settings.png'
     ],
     featureList: [
       'Smart Metronome with adjustable BPM (160-200)',
@@ -167,9 +167,9 @@ export default function Home() {
 
             <div className="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto">
               {[
-                { src: '/images/1.png', title: t('metronome_control'), desc: t('metronome_control_desc') },
-                { src: '/images/2.png', title: t('music_integration_screen'), desc: t('music_integration_screen_desc') },
-                { src: '/images/3.png', title: t('track_progress'), desc: t('track_progress_desc') },
+                { src: '/images/cadence-home.png', title: t('screenshot_home_title'), desc: t('screenshot_home_desc') },
+                { src: '/images/cadence-coach.png', title: t('screenshot_coach_title'), desc: t('screenshot_coach_desc') },
+                { src: '/images/cadence-settings.png', title: t('screenshot_settings_title'), desc: t('screenshot_settings_desc') },
               ].map((item, i) => (
                 <div key={i} className="group text-center">
                   <div className="relative mx-auto mb-6 w-fit">

@@ -198,6 +198,12 @@ const translations = {
     background_support: "Background Support",
     background_support_desc:
       "Continues running in the background with audio cues",
+    screenshot_home_title: "Ready to Run",
+    screenshot_home_desc: "Set your cadence and get ready with your iPhone and AirPods.",
+    screenshot_coach_title: "Running Coach",
+    screenshot_coach_desc: "Choose your coaching style and get guidance during your run.",
+    screenshot_settings_title: "Your Run, Your Way",
+    screenshot_settings_desc: "Customize your coaching, voice announcements, and tracking.",
     metronome_control: "Metronome Control",
     metronome_control_desc:
       "Fine-tune your running rhythm with precise BPM control",
@@ -571,6 +577,12 @@ const translations = {
     // Additional features
     background_support: "后台支持",
     background_support_desc: "在后台继续运行，提供音频提示",
+    screenshot_home_title: "准备开跑",
+    screenshot_home_desc: "设定步频，带上 iPhone 和 AirPods 开始跑步。",
+    screenshot_coach_title: "跑步教练",
+    screenshot_coach_desc: "选择教练风格，在跑步时获得语音指导。",
+    screenshot_settings_title: "按你的方式跑",
+    screenshot_settings_desc: "自定义教练、语音播报和运动记录设置。",
     metronome_control: "节拍器控制",
     metronome_control_desc: "精确的BPM控制，调整您的跑步节奏",
     track_progress: "追踪进度",
