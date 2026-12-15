@@ -368,6 +368,7 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <span className="text-[#2e1b20] font-black tracking-tight">Cadence180</span>
             </div>
+            <a href="/privacy_policy/" className="text-[#79574f] hover:text-[#a54530] text-sm underline underline-offset-4">{language === 'zh' ? '隐私政策' : 'Privacy Policy'}</a>
             <p className="text-[#79574f] text-sm">{t('footer_copyright')}</p>
             {language === 'zh' && (
               <a
