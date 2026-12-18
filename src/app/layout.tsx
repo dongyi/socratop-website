@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     title,
     description,
   },
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: { en: '/', 'pt-BR': '/pt-br/' } },
 };
 
 export default function RootLayout({

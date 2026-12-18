@@ -26,7 +26,8 @@ export default function Header() {
     { name: 'Profile', href: '/profile', icon: User },
   ];
 
-  const isHomePage = pathname === '/';
+  const isPortugueseHome = pathname === '/pt-br' || pathname === '/pt-br/';
+  const isHomePage = pathname === '/' || isPortugueseHome;
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b ${isHomePage ? "bg-[#f7e3d7]/95 border-[#e7c7b7]" : "bg-black/90 border-gray-800"}`}>
@@ -34,7 +35,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo/Brand */}
           <div className="flex items-center gap-2 sm:gap-4 lg:gap-8 min-w-0 flex-1">
-            <Link href="/" className={`text-lg sm:text-xl font-bold transition-colors shrink-0 ${isHomePage ? "text-[#2e1b20] hover:text-[#a54530]" : "text-white hover:text-gray-300"}`}>
+            <Link href={isPortugueseHome ? "/pt-br/" : "/"} className={`text-lg sm:text-xl font-bold transition-colors shrink-0 ${isHomePage ? "text-[#2e1b20] hover:text-[#a54530]" : "text-white hover:text-gray-300"}`}>
               Cadence180
             </Link>
 

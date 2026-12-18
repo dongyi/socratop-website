@@ -2,7 +2,10 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 
-export type Language = "en" | "zh";
+import { usePathname } from "next/navigation";
+import { cadencePortugueseStrings } from "@/lib/cadence-localization";
+
+export type Language = "en" | "zh" | "pt-BR";
 
 interface LanguageContextType {
   language: Language;
@@ -777,20 +780,26 @@ const translations = {
   },
 };
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
+export function LanguageProvider({
+  children,
+  initialLanguage = "en",
+}: {
+  children: React.ReactNode;
+  initialLanguage?: Language;
+}) {
+  const [language, setLanguage] = useState<Language>(initialLanguage);
+  const pathname = usePathname();
 
   useEffect(() => {
-    // Always default to English instead of browser detection
-    setLanguage("en");
-  }, []);
+    if (initialLanguage === "en" && pathname === "/") {
+      setLanguage(new URLSearchParams(window.location.search).get("lang") === "zh" ? "zh" : "en");
+    }
+  }, [initialLanguage, pathname]);
 
   const t = (key: string): string => {
-    return (
-      translations[language][
-        key as keyof (typeof translations)[typeof language]
-      ] || key
-    );
+    const english = translations.en[key as keyof typeof translations.en];
+    if (language === "pt-BR") return cadencePortugueseStrings[key] ?? english ?? key;
+    return translations[language][key as keyof typeof translations.en] || key;
   };
 
   return (

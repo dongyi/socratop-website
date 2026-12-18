@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 
-type Language = 'en' | 'zh';
+import type { Language } from '@/contexts/LanguageContext';
+import { cadenceStoreUrl } from '@/lib/cadence-localization';
 
 const slides = {
   en: [
@@ -16,6 +17,17 @@ const slides = {
     { eyebrow: '专注此刻', title: '你的跑步数据，\n说给你听。', description: '配速、心率、步频实时语音播报，不用低头，也不用打断节奏。', detail: '在需要的时候，听见自己的状态。' },
     { eyebrow: '找到节奏', title: '每一步，\n都有自己的节奏。', description: '设定目标步频，跟随节拍，跑出适合自己的韵律。', detail: '可调节跑步节拍器 · 160–200 BPM' },
   ],
+  'pt-BR': [
+    { eyebrow: 'CORRA LEVE', title: 'Sua corrida,\nsem relógio.', description: 'Corra com o iPhone e os AirPods Pro 3. Acompanhe pace, cadência e frequência cardíaca durante o treino.', detail: 'Frequência cardíaca com AirPods Pro 3 e iOS 26 ou posterior.' },
+    { eyebrow: 'CORRA SEM DISTRAÇÕES', title: 'Sua corrida\nnos ouvidos.', description: 'Ouça seu pace, sua frequência cardíaca e sua cadência sem olhar para a tela.', detail: 'Avisos por voz ao longo do treino.' },
+    { eyebrow: 'ACHE SEU RITMO', title: 'Cada passo\ntem seu ritmo.', description: 'Defina sua meta de cadência, siga as batidas e encontre seu ritmo.', detail: 'Metrônomo ajustável para corrida.' },
+  ],
+};
+
+const labels = {
+  en: { highlights: 'Cadence180 highlights', download: 'Download on the App Store', explore: 'Explore features', choose: 'Choose slide', slide: 'Slide ', pause: 'Pause carousel', play: 'Play carousel' },
+  zh: { highlights: 'Cadence180 产品特色', download: '在 App Store 下载', explore: '探索更多', choose: '选择画面', slide: '第', pause: '暂停轮播', play: '播放轮播' },
+  'pt-BR': { highlights: 'Destaques do Cadence180', download: 'Baixar na App Store', explore: 'Conheça os recursos', choose: 'Escolher slide', slide: 'Slide ', pause: 'Pausar carrossel', play: 'Reproduzir carrossel' },
 };
 
 const DWELL_MS = 6000;
@@ -33,6 +45,7 @@ export default function HeroCarousel({ language }: { language: Language }) {
   const animation = useRef<number | null>(null);
   const remaining = useRef(DWELL_MS);
   const content = slides[language];
+  const copy = labels[language];
   const loopedSlides = [content[2], ...content, content[0]];
 
   const centerOf = (container: HTMLDivElement, position: number) => {
@@ -133,7 +146,7 @@ export default function HeroCarousel({ language }: { language: Language }) {
   const isProgressRunning = playing && visible && !moving;
 
   return (
-    <section className="hero-carousel" aria-roledescription="carousel" aria-label={language === 'zh' ? 'Cadence180 产品特色' : 'Cadence180 highlights'} onKeyDown={(event) => {
+    <section className="hero-carousel" aria-roledescription="carousel" aria-label={copy.highlights} onKeyDown={(event) => {
       if (event.key === 'ArrowRight') { event.preventDefault(); goTo(activePosition.current + 1); }
       if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(activePosition.current - 1); }
     }}>
@@ -151,8 +164,8 @@ export default function HeroCarousel({ language }: { language: Language }) {
                   <h1>{slide.title}</h1>
                   <p className="hero-description">{slide.description}</p>
                   <div className="hero-actions">
-                    <a href="https://apps.apple.com/app/cadence180/id6746228613" target="_blank" rel="noopener noreferrer" tabIndex={active ? 0 : -1}>{language === 'zh' ? '在 App Store 下载' : 'Download on the App Store'}</a>
-                    <a href="#cadence-features" tabIndex={active ? 0 : -1}>{language === 'zh' ? '探索更多' : 'Explore features'}</a>
+                    <a href={cadenceStoreUrl(language)} target="_blank" rel="noopener noreferrer" tabIndex={active ? 0 : -1}>{copy.download}</a>
+                    <a href="#cadence-features" tabIndex={active ? 0 : -1}>{copy.explore}</a>
                   </div>
                   <p className="hero-detail">{slide.detail}</p>
                 </div>
@@ -162,14 +175,14 @@ export default function HeroCarousel({ language }: { language: Language }) {
         </div>
       </div>
       <div className="hero-controls">
-        <div className="hero-pagination" aria-label={language === 'zh' ? '选择画面' : 'Choose slide'}>
+        <div className="hero-pagination" aria-label={copy.choose}>
           {content.map((slide, index) => (
-            <button key={index} className={`hero-dot${index === current ? ' active' : ''}`} onClick={() => goTo(index + 1)} aria-label={`${language === 'zh' ? '第' : 'Slide '}${index + 1}${language === 'zh' ? '张' : ''}: ${slide.eyebrow}`} aria-current={index === current ? 'true' : undefined}>
+            <button key={index} className={`hero-dot${index === current ? ' active' : ''}`} onClick={() => goTo(index + 1)} aria-label={`${copy.slide}${index + 1}${language === 'zh' ? '张' : ''}: ${slide.eyebrow}`} aria-current={index === current ? 'true' : undefined}>
               <span className="hero-dot-track">{index === current && <span key={progressKey} className="hero-dot-progress" style={{ animationPlayState: isProgressRunning ? 'running' : 'paused' }} />}</span>
             </button>
           ))}
         </div>
-        <button className="hero-play" onClick={() => setPlaying((value) => !value)} aria-label={playing ? (language === 'zh' ? '暂停轮播' : 'Pause carousel') : (language === 'zh' ? '播放轮播' : 'Play carousel')}>
+        <button className="hero-play" onClick={() => setPlaying((value) => !value)} aria-label={playing ? copy.pause : copy.play}>
           {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
         </button>
       </div>
